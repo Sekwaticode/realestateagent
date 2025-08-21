@@ -1,0 +1,340 @@
+{
+  "name": "Easy AI Real Estate Cold Caller",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3a6df4e9-24f2-425d-ad5d-eeee13011d7f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1k9V5gE-ViBykBIM5ZtxxciqsxvaI8aSu7WhDvAT0R5s",
+          "mode": "list",
+          "cachedResultName": "n8n Real Estate Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k9V5gE-ViBykBIM5ZtxxciqsxvaI8aSu7WhDvAT0R5s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 297151721,
+          "mode": "list",
+          "cachedResultName": "New Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k9V5gE-ViBykBIM5ZtxxciqsxvaI8aSu7WhDvAT0R5s/edit#gid=297151721"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        0
+      ],
+      "id": "ed50adce-d0bc-4d57-a86a-2058b554b58b",
+      "name": "Get Cold Calling Leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rm5sTc3EFEfJHCbw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f52c18d-8ea7-4dd9-9d37-0fa23fc9b6e8",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "ffc8d04b-866a-43d7-8d96-760e8737dd49",
+      "name": "Filter by Status"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1k9V5gE-ViBykBIM5ZtxxciqsxvaI8aSu7WhDvAT0R5s",
+          "mode": "list",
+          "cachedResultName": "n8n Real Estate Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k9V5gE-ViBykBIM5ZtxxciqsxvaI8aSu7WhDvAT0R5s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 297151721,
+          "mode": "list",
+          "cachedResultName": "New Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k9V5gE-ViBykBIM5ZtxxciqsxvaI8aSu7WhDvAT0R5s/edit#gid=297151721"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Called",
+            "Name": "={{ $json.Name }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Interests",
+              "displayName": "Interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "id": "f7dbfce2-6358-4624-97fe-ec010132ff9d",
+      "name": "Update Status",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rm5sTc3EFEfJHCbw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.retellai.com/v2/create-phone-call",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <key>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from_number\": \"+12331256767\",\n  \"to_number\": \"{{ $json.Phone }}\",\n  \"override_agent_id\": \"agent_5ac44e278f6edd6d299118914b\",\n  \"override_agent_version\": 1,\n  \"metadata\": {},\n  \"retell_llm_dynamic_variables\": {\n    \"Name\": \"{{ $json.Name }}\"\n    \"Interests\": \"{{ $json.Interests }}\"\n    \"Budget\": \"{{ $json.Budget }}\"\"\n  }\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "37f7175a-5a0c-438e-adc6-180b11eee155",
+      "name": "Call Leads - Amy Retell AI"
+    },
+    {
+      "parameters": {
+        "content": "## Set Your Lead Source\nYou can use Sheets, Airtable, or a custom CRM.\n\n*NOTE: Be aware of your leads' consent requirements prior to cold calling them or connecting them to this system.",
+        "height": 460,
+        "width": 260
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -260
+      ],
+      "id": "db5a5b32-affe-4ca2-91d8-e2dddcba5ead",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Add Your Retell API + Data\nReplace the following:\n1. Retell API key (authorization)\n2. From number (purchase a number for the agent in Retell).\n3. Agent Override ID (in JSON - add your agent's ID)\n4. Add/swap out variables in JSON if your data is different than mine (ex. name, interests, budget, etc.). ",
+        "height": 520,
+        "width": 260,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        580,
+        -320
+      ],
+      "id": "8cb5cb74-b7d6-4f03-808d-24c14dc341ab",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Schedule or Swap Out Trigger\nSet a time/day to cold call or replace trigger to activate whenever new leads are added.",
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -300,
+        -20
+      ],
+      "id": "e5749def-baa6-429d-b6a5-5e512228e601",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Cold Calling Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Cold Calling Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter by Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by Status": {
+      "main": [
+        [
+          {
+            "node": "Call Leads - Amy Retell AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Leads - Amy Retell AI": {
+      "main": [
+        [
+          {
+            "node": "Update Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Status": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "74eb0189-e925-4f09-b0e4-e4559bf06ead",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3c7af715f3b6d85f847060d9a6b027c7bf2833d4f9dba52dbdc9bfa76e867672"
+  },
+  "id": "cUrpQB9dNn8re21I",
+  "tags": []
+}
